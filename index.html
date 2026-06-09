@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roman Numeral Converter</title>
+    <style>
+        body {
+            font-family: 'Georgia', serif; /* Serif font matches classic Roman style */
+            background-color: #1a1a1a; /* Dark background makes the gold pop */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .converter-box {
+            background-color: #2c2c2c;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 12px 36px rgba(0, 0, 0, 0.5);
+            text-align: center;
+            width: 380px;
+            border: 1px solid #444;
+        }
+        h2 {
+            color: #e0e0e0;
+            margin-top: 0;
+            margin-bottom: 25px;
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+        input[type="number"] {
+            width: 100%;
+            padding: 14px;
+            margin-bottom: 25px;
+            border: 2px solid #555;
+            background-color: #1e1e1e;
+            color: #fff;
+            border-radius: 8px;
+            font-size: 18px;
+            box-sizing: border-box;
+            transition: all 0.3s;
+        }
+        input[type="number"]:focus {
+            border-color: #d4af37; /* Gold focus border */
+            outline: none;
+            box-shadow: 0 0 8px rgba(212, 175, 55, 0.4);
+        }
+        .result-container {
+            min-height: 120px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background-color: #222;
+            border-radius: 8px;
+            padding: 15px;
+            border: 1px solid #333;
+        }
+        .label {
+            font-size: 11px;
+            text-transform: uppercase;
+            color: #888;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+        
+        /* THE GOLD/SILVER METALLIC TEXT EFFECT */
+        .output {
+            font-size: 56px;
+            font-weight: bold;
+            font-family: 'Times New Roman', Times, serif;
+            letter-spacing: 2px;
+            word-break: break-all;
+            
+            /* Gold gradient fill */
+            background: linear-gradient(135deg, #fce0ad 0%, #dfac4c 30%, #c68b29 70%, #f7d794 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            
+            /* Silver/Chrome outer outline */
+            -webkit-text-stroke: 1.5px #dcdcdc; 
+            
+            /* Bevel / Drop shadow simulation */
+            filter: drop-shadow(2px 2px 1px rgba(255,255,255,0.4)) 
+                    drop-shadow(4px 6px 8px rgba(0,0,0,0.8));
+        }
+        
+        .error {
+            font-size: 14px;
+            color: #e74c3c;
+            -webkit-text-fill-color: #e74c3c;
+            -webkit-text-stroke: 0px;
+            background: none;
+            font-family: inherit;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="converter-box">
+        <h2>Roman Numeral Converter</h2>
+        <input type="number" id="numberInput" placeholder="Enter a number (1 - 3999)" min="1" max="3999">
+        
+        <div class="result-container">
+            <div class="label">Roman Numeral</div>
+            <div id="outputDisplay" class="output">-</div>
+        </div>
+    </div>
+
+    <script>
+        const numberInput = document.getElementById('numberInput');
+        const outputDisplay = document.getElementById('outputDisplay');
+
+        numberInput.addEventListener('input', () => {
+            const val = parseInt(numberInput.value, 10);
+
+            if (isNaN(val)) {
+                outputDisplay.textContent = '-';
+                outputDisplay.className = 'output';
+                return;
+            }
+
+            if (val < 1 || val > 3999) {
+                outputDisplay.textContent = 'Enter a number between 1 and 3999';
+                outputDisplay.className = 'output error';
+                return;
+            }
+
+            outputDisplay.textContent = convertToRoman(val);
+            outputDisplay.className = 'output';
+        });
+
+        function convertToRoman(num) {
+            const romanMatrix = [
+                [1000, 'M'], [900, 'CM'], [500, 'D'], [400, 'CD'],
+                [100, 'C'], [90, 'XC'], [50, 'L'], [40, 'XL'],
+                [10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I']
+            ];
+            let result = '';
+            for (let i = 0; i < romanMatrix.length; i++) {
+                while (num >= romanMatrix[i][0]) {
+                    result += romanMatrix[i][1];
+                    num -= romanMatrix[i][0];
+                }
+            }
+            return result;
+        }
+    </script>
+
+</body>
+</html>
